@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.kitnorth.system"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <!-- INTERNET E REDE (Para a AppStore, Wi-Fi e Navegadores) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+
+    <!-- ARMAZENAMENTO SUPREMO (Para arquivos, mídias e fotos) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+
+    <!-- MULTIMÍDIA E HARDWARE (Para apps de foto, gravador de voz e players) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!-- RECURSOS DO TELEFONE (Para ler o status da bateria e informações do chip) -->
+    <uses-permission android:name="android.permission.BATTERY_STATS" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+
+    <!-- DECLARAÇÃO DE HARDWARE (Diz pro Android que o app usa esses recursos, mas não bloqueia se não tiver) -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/logo_kitnorth"
+        android:label="KitNorth"
+        android:roundIcon="@mipmap/logo_kitnorth_round"
+        android:supportsRtl="true"
+        android:requestLegacyExternalStorage="true"
+        android:theme="@style/Theme.AppCompat.NoActionBar">
+
+        <!-- TELA DE BOOT (SPLASH) - Carrega a sua logo por 2 segundos -->
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- TELA DA ÁREA DE TRABALHO - Onde o sistema roda -->
+        <activity 
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|smallScreenSize"
+            android:exported="true">
+            </activity>
+
+    </application>
+</manifest>
